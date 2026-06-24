@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  px4_0:
+    image: px4io/px4-sitl:latest
+    container_name: px4_drone_0
+    environment:
+      - PX4_INSTANCE=0
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "14550:14550/udp"   # QGroundControl
+      - "14580:14580/udp"   # MAVLink listen
+      # 14540 NOT mapped — PX4 sends directly to 192.168.65.254:14540 (host)
+    restart: unless-stopped
+
+  px4_1:
+    image: px4io/px4-sitl:latest
+    container_name: px4_drone_1
+    environment:
+      - PX4_INSTANCE=1
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "14551:14551/udp"   # QGroundControl
+      - "14581:14581/udp"   # MAVLink listen
+      # 14541 NOT mapped — PX4 sends directly to 192.168.65.254:14541 (host)
+    restart: unless-stopped
